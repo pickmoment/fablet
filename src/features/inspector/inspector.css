@@ -1,0 +1,224 @@
+.inspector {
+  border-left: 1px solid var(--line);
+}
+.inspector .side-header {
+  border-bottom: 1px solid var(--line);
+}
+.detail-scroll {
+  overflow: auto;
+  padding: 0 21px;
+  flex: 1;
+}
+.detail-top,
+.detail-scroll section {
+  padding: 17px 0;
+}
+.detail-top {
+  padding: 22px 0;
+}
+.detail-scroll section {
+  border-top: 1px solid var(--line);
+}
+.scene-meta,
+.state,
+.detail-name,
+.detail-heading,
+.tag,
+.link-row,
+.link-row > div,
+.change-row,
+.pov,
+.link-options button {
+  display: flex;
+  align-items: center;
+}
+.scene-meta {
+  justify-content: space-between;
+}
+.scene-meta > b {
+  font-size: 11px;
+  letter-spacing: 1.25px;
+  color: var(--accent);
+}
+.state {
+  position: relative;
+  gap: 6px;
+  font-size: 11.5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--text-soft);
+  background: var(--badge);
+}
+.state-1 {
+  color: var(--accent-label);
+  background: var(--accent-soft);
+}
+.state-2 {
+  color: var(--success);
+  background: var(--success-soft);
+}
+.state select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.detail-name {
+  width: 100%;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 700;
+  text-align: left;
+  margin: 13px 0 8px;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.55px;
+}
+.detail-name svg {
+  color: var(--icon);
+}
+.detail-summary {
+  color: var(--text-soft);
+  font-size: 13.5px;
+  text-align: left;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.detail-summary:hover,
+.detail-name:hover svg {
+  color: var(--text);
+}
+.detail-heading {
+  gap: 8px;
+  margin: 0 -5px 10px 0;
+}
+.detail-heading > svg {
+  color: var(--icon);
+  width: 17px;
+}
+.detail-heading h3 {
+  font-size: 14px;
+  font-weight: 650;
+}
+.detail-heading small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.detail-heading .icon-btn {
+  margin-left: auto;
+}
+.link-row {
+  margin: 8px 0 0;
+  gap: 10px;
+}
+.link-row > span {
+  color: var(--muted);
+  font-size: 12.5px;
+  min-width: 42px;
+}
+.link-row > div {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.tag {
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  background: color-mix(in srgb, currentColor 10%, var(--panel));
+  min-height: 27px;
+  overflow-wrap: anywhere;
+}
+.tag .avatar.item {
+  background: none;
+}
+.tag.character {
+  padding-left: 5px;
+}
+.tag:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.change-row {
+  gap: 6px;
+  width: 100%;
+  color: var(--text-secondary);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  text-align: left;
+  min-height: 32px;
+}
+.change-row b {
+  font-weight: 500;
+  color: var(--text-soft);
+}
+.change-row svg {
+  width: 15px;
+}
+.inspector .change-row small {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.change-row:hover,
+.detail-note:hover {
+  color: var(--text);
+}
+.detail-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+.pov {
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.pov select {
+  border: 1px solid var(--line);
+  background: var(--control);
+  padding: 6px 9px;
+  border-radius: 6px;
+  max-width: 60%;
+}
+.inspector > footer {
+  padding: 15px 20px;
+  border-top: 1px solid var(--line);
+}
+.inspector > footer .btn {
+  width: 100%;
+  color: var(--accent-label);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  height: 39px;
+}
+.inspector > footer .btn:hover {
+  background: var(--accent-hover);
+}
+.link-options {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 18px;
+  max-height: 55dvh;
+  overflow: auto;
+}
+.link-options button {
+  border-radius: 6px;
+  gap: 10px;
+  padding: 7px 12px;
+  overflow-wrap: anywhere;
+  text-align: left;
+  font-size: 14px;
+}
+.link-options button:hover {
+  background: var(--hover);
+}
+.link-options button[aria-pressed='true'] {
+  background: var(--accent-soft);
+}
+.link-options small {
+  margin-left: auto;
+  color: var(--muted);
+  flex-shrink: 0;
+}

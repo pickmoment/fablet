@@ -1,0 +1,85 @@
+.sound-button[data-on='true'] {
+  color: var(--accent-label);
+}
+.modal:has(.sound-panel) {
+  width: min(408px, 94vw);
+}
+.sound-panel {
+  display: grid;
+  gap: 19px;
+}
+.sound-row,
+.sound-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.sound-row label {
+  font-weight: 550;
+}
+.sound-toggle {
+  background: var(--border-strong);
+  width: 40px;
+  height: 23px;
+  border-radius: 16px;
+  padding: 3px;
+}
+.sound-toggle span {
+  display: block;
+  width: 17px;
+  height: 17px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0003;
+}
+.sound-toggle[aria-checked='true'] {
+  background: var(--primary);
+}
+.sound-toggle[aria-checked='true'] span {
+  transform: translateX(17px);
+}
+.sound-options {
+  gap: 4px;
+  border-radius: 9px;
+  background: var(--bg);
+  padding: 4px;
+}
+.sound-options button {
+  flex: 1;
+  height: 34px;
+  border-radius: 6px;
+  font-weight: 550;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+.sound-options button:hover {
+  color: var(--text);
+}
+.sound-options button[aria-pressed='true'] {
+  color: var(--accent-label);
+  background: var(--control-active);
+  box-shadow: 0 1px 4px #0002;
+}
+.sound-row input {
+  min-width: 0;
+  flex: 1;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.sound-row output {
+  color: var(--accent-label);
+  font-variant-numeric: tabular-nums;
+  width: 38px;
+  text-align: right;
+}
+.sound-panel p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+.sound-panel .btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

@@ -1,0 +1,154 @@
+.review-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  font-size: 14px;
+  color: var(--text);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.review-panel p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 13px;
+}
+.review-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.review-toggle button {
+  border-radius: 6px;
+  min-height: 34px;
+  padding: 6px 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.review-toggle button:hover,
+.review-ignore:hover {
+  color: var(--text);
+}
+.review-toggle [aria-pressed='true'] {
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: 0 1px 4px #0002;
+  font-weight: 600;
+}
+.review-options,
+.review-actions,
+.review-preview > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.review-actions {
+  justify-content: flex-end;
+}
+.review-options {
+  column-gap: 20px;
+}
+.review-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.review-options input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: inherit;
+}
+.review-preview > div {
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.review-preview span {
+  color: var(--muted);
+}
+.review-preview textarea {
+  display: block;
+  width: 100%;
+  height: clamp(128px, 32dvh, 340px);
+  padding: 16px 18px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    15px/1.9 '바탕',
+    'Batang',
+    serif;
+}
+.review-empty {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 32px 0;
+  color: var(--muted);
+}
+.review-empty svg {
+  color: var(--accent);
+}
+.review-issues {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 48dvh;
+  overflow-y: auto;
+}
+.review-issues li {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.review-jump {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 10px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.review-jump:hover strong {
+  color: var(--accent);
+}
+.review-jump span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.review-jump span:last-child {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+.review-error {
+  color: var(--danger);
+}
+.review-warning {
+  color: var(--warning);
+}
+.review-info {
+  color: var(--info);
+}
+.review-ignore {
+  margin-left: 8px;
+  padding: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}

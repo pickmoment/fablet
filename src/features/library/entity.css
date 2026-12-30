@@ -1,0 +1,107 @@
+.modal:has(.entity-editor) {
+  width: min(680px, 94vw);
+}
+.entity-editor {
+  gap: 15px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.entity-basics,
+.definition-grid {
+  display: grid;
+  gap: 14px;
+}
+.entity-basics {
+  grid-template-columns: minmax(94px, 1fr) minmax(0, 3fr);
+}
+.entity-editor .entity-basics select,
+.entity-editor .entity-basics input {
+  height: 40px;
+  min-width: 0;
+}
+.entity-editor label,
+.entity-editor textarea {
+  min-width: 0;
+}
+.definition {
+  border-block: 1px solid var(--line);
+  padding: 13px 0;
+}
+.definition-heading,
+.definition-heading button,
+.entity-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.definition-heading {
+  justify-content: space-between;
+}
+.definition-heading button:first-child {
+  font-weight: 660;
+  font-size: 15px;
+}
+.definition-heading button:first-child small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.definition-heading button:last-child:not(:first-child) {
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 6px 9px;
+  background: var(--hover);
+  color: var(--text-secondary);
+}
+.definition-heading button[aria-pressed='true']:last-child {
+  background: var(--accent-soft);
+  color: var(--accent-label);
+}
+.definition > p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 4px 0 16px;
+}
+.definition-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 4px;
+}
+.definition-grid textarea {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.definition-grid small {
+  font-size: 12px;
+  color: var(--accent-label);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.entity-tools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.entity-editor .actions {
+  position: sticky;
+  bottom: -1px;
+  background: var(--panel);
+  padding: 10px 0 14px;
+  margin-bottom: -14px;
+  box-shadow: 0 -6px 12px var(--panel);
+}
+.entity-editor .image-field img {
+  width: 46px;
+  height: 34px;
+}
+.entity-editor input[type='checkbox'] {
+  accent-color: var(--accent);
+}
+@media (max-width: 570px) {
+  .definition-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .definition-grid textarea {
+    font-size: 13px;
+  }
+  .entity-tools {
+    gap: 14px;
+  }
+}

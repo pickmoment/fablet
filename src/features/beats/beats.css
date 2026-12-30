@@ -1,0 +1,368 @@
+.beat-row,
+.beat-open,
+.beat-order,
+.beat-type,
+.beat-handle,
+.beat-context,
+.beat-form h3,
+.beat-materials,
+.beat-materials button,
+.fw-opening,
+.fw-opening button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.beat-row {
+  min-height: 37px;
+}
+.beat-open {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  padding-block: 5px;
+}
+.beat-open > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.beat-open:hover {
+  color: var(--accent);
+}
+.beat-open > svg {
+  color: var(--muted);
+}
+.beat-type {
+  flex-shrink: 0;
+  background: var(--badge);
+  color: var(--muted);
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 580;
+  line-height: 1;
+  padding: 5px 6px;
+}
+.beat-type[data-kind='행동'] {
+  color: var(--character);
+}
+.beat-type[data-kind='발견'] {
+  color: var(--item);
+}
+.beat-type[data-kind='감정'] {
+  color: var(--relation);
+}
+.beat-type[data-kind='선택'] {
+  color: var(--place);
+}
+.beat-type[data-kind='사건'] {
+  color: var(--event);
+}
+.beat-type[data-kind='대화'] {
+  color: var(--rule);
+}
+.beat-type[data-kind] {
+  background: color-mix(in srgb, currentColor 10%, var(--panel));
+}
+.beat-check {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--unchecked);
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+}
+.beat-check[aria-checked='true'] {
+  color: var(--check);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.beat-order {
+  gap: 1px;
+}
+.beat-order button {
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 27px;
+  border-radius: 5px;
+}
+.beat-order button:disabled {
+  opacity: 0.25;
+}
+.beat-order button:not(:disabled):hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.beat-over {
+  outline: 2px dashed var(--selected);
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+.beat-outline .beat-row {
+  position: relative;
+}
+@media (hover: hover) {
+  .beat-outline .beat-order {
+    position: absolute;
+    right: 0;
+    background: var(--panel);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .beat-outline .beat-row:hover .beat-order,
+  .beat-outline .beat-row:focus-within .beat-order {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+.beat-pages .beat-block {
+  padding: 4px 0 12px;
+}
+.block-insert {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  align-items: center;
+  min-height: 36px;
+}
+.block-insert::before,
+.block-insert::after {
+  content: '';
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+.block-insert button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.block-insert button:hover,
+.block-insert button:focus-visible,
+.block-insert.at-end button {
+  color: var(--accent-label);
+  background: var(--accent-soft);
+}
+.block-insert.at-end button:hover {
+  background: var(--accent-hover);
+}
+@media (hover: hover) and (pointer: fine) {
+  .block-insert:not(.at-end) {
+    position: relative;
+  }
+  .block-insert:not(.at-end):not(:hover):not(:focus-within) {
+    background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+  }
+  .block-insert:not(.at-end):not(:hover):not(:focus-within) button {
+    opacity: 0;
+  }
+  .block-insert:not(.at-end):not(:hover):not(:focus-within)::before {
+    display: none;
+  }
+  .block-insert:not(.at-end):not(:hover):not(:focus-within)::after {
+    content: '+';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 20px;
+    line-height: 20px;
+    background: var(--bg);
+    text-align: center;
+    font-size: 17px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+}
+.prose-symbol,
+.prose-name {
+  color: var(--muted);
+  font-weight: 500;
+}
+.prose-symbol {
+  flex-shrink: 0;
+}
+.beat-order .block-convert {
+  font-size: 12px;
+  display: flex;
+  gap: 5px;
+  width: auto;
+  padding: 0 7px;
+  margin-right: 4px;
+}
+.beat-pages .beat-open {
+  font-size: 14px;
+  font-weight: 600;
+  gap: 9px;
+}
+.beat-pages .beat-open > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.beat-pages .beat-row {
+  gap: 11px;
+}
+.beat-handle {
+  font-size: 12px;
+  font-weight: 600;
+  cursor: grab;
+  gap: 3px;
+  color: var(--muted);
+  padding: 7px 2px 7px 0;
+}
+.beat-context {
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 12px;
+  gap: 5px;
+  margin: 6px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.beat-context span,
+.beat-context b {
+  background: var(--hover);
+  border-radius: 5px;
+  padding: 4px 7px;
+}
+.beat-context b {
+  font-weight: 530;
+  color: var(--accent-label);
+  background: var(--accent-soft);
+}
+.beat-context:hover span {
+  color: var(--text);
+}
+.fw-opening {
+  align-self: flex-end;
+  position: relative;
+  height: 0;
+  top: -14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+.fw-opening button {
+  font-size: 12px;
+  color: var(--accent-label);
+}
+.fw-opening button:hover {
+  text-decoration: underline;
+}
+.fw-scroll .beat-block textarea {
+  display: block;
+  margin-top: 8px;
+  min-height: 1lh;
+}
+.fw-scroll .beat-block textarea:placeholder-shown {
+  min-height: 2lh;
+}
+@container (max-width:540px) {
+  .block-convert span {
+    display: none;
+  }
+  .beat-order .block-convert {
+    margin: 0;
+  }
+}
+.modal:has(.beat-form) {
+  width: min(610px, 94vw);
+}
+.beat-form {
+  grid-template-columns: minmax(0, 1fr);
+}
+.beat-tip {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.beat-basics {
+  display: grid;
+  grid-template-columns: minmax(89px, 1fr) minmax(0, 3fr);
+  gap: 12px;
+}
+.beat-basics label {
+  min-width: 0;
+}
+.beat-form h3 {
+  font-size: 14px;
+  font-weight: 620;
+  margin-bottom: 10px;
+}
+.beat-form h3 svg,
+.beat-form small,
+.beat-materials p {
+  color: var(--muted);
+}
+.beat-form h3 button {
+  margin-left: auto;
+}
+.beat-form .change-row {
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+.beat-form .change-row:hover {
+  background: var(--hover);
+}
+.beat-form .change-row small {
+  margin-right: 4px;
+}
+.beat-materials {
+  flex-wrap: wrap;
+  max-height: 140px;
+  overflow: auto;
+  font-size: 13px;
+  padding: 3px;
+}
+.beat-materials button {
+  font-size: 12.5px;
+  border-radius: 7px;
+  gap: 6px;
+  background: var(--control-soft);
+  border: 1px solid var(--line);
+  padding: 5px 8px 5px 6px;
+  overflow-wrap: anywhere;
+}
+.beat-materials button:hover {
+  border-color: var(--accent);
+}
+.beat-materials button[aria-pressed='true'] {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-label);
+}
+.beat-form .actions {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.beat-form .actions .primary {
+  margin-left: 0;
+}
+.beat-form .actions .danger {
+  margin-right: auto;
+}
+@container (max-width:440px) {
+  .beat-pages .beat-row,
+  .beat-pages .beat-open {
+    gap: 6px;
+  }
+  .beat-pages .beat-open > svg {
+    display: none;
+  }
+  .beat-pages .beat-type {
+    padding: 5px;
+  }
+  .beat-pages .beat-handle {
+    font-size: 0;
+    gap: 0;
+  }
+}

@@ -1,0 +1,118 @@
+.material-tooltip {
+  position: fixed;
+  z-index: 35;
+  width: min(324px, calc(100vw - 24px));
+  max-height: min(550px, calc(100dvh - 24px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 17px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  box-shadow: 0 12px 42px var(--modal-shadow);
+}
+.material-info {
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.mi-top,
+.material-info h4,
+.material-info section > :is(button, div) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mi-top h3 {
+  font-size: 17px;
+  margin-top: 3px;
+  letter-spacing: -0.35px;
+}
+.mi-top > span:not(.avatar) {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--accent-label);
+  border-radius: 5px;
+  background: var(--accent-soft);
+  font-size: 11px;
+  padding: 4px 7px;
+}
+.material-info p,
+.material-info dl {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 13px 0 0;
+  white-space: pre-wrap;
+}
+.material-info dl,
+.material-info section {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+.material-info dl {
+  display: grid;
+  gap: 9px;
+}
+.material-info dl > div {
+  display: grid;
+  grid-template-columns: minmax(60px, 24%) minmax(0, 1fr);
+  gap: 10px;
+}
+.material-info dt,
+.material-info h4,
+.material-info section small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.material-info dd {
+  margin: 0;
+}
+.material-tooltip .material-info :is(p, dd) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.material-info section {
+  margin-top: 14px;
+}
+.material-info h4 {
+  font-weight: 580;
+  margin-bottom: 6px;
+  gap: 6px;
+}
+.material-info section > :is(button, div) {
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  padding: 5px 0;
+  color: var(--text-secondary);
+}
+.material-info section > button:hover {
+  color: var(--accent);
+}
+.material-info section small {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.material-info section svg {
+  margin-left: auto;
+}
+.material-info h4 svg {
+  margin-left: 0;
+}
+.mi-hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.mi-actions {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+@media (max-width: 420px) {
+  .mi-actions .btn {
+    width: 100%;
+  }
+}
